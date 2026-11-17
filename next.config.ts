@@ -17,6 +17,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: { agentUpgrade: 'security' },
   // Traces the minimal set of files/dependencies needed to run the app
   // and emits them (plus a runnable server.js) to .next/standalone, so the
   // server doesn't need node_modules. deploy/deploy.sh copies in the static
