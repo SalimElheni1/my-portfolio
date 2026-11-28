@@ -24,6 +24,14 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+export function ArrowUpIcon(props: IconProps) {
+  return (
+    <svg {...base(props, 12, { fill: "currentColor" })}>
+      <path transform="rotate(-90 6 6)" d="M9.131 6.75H0v-1.5h9.131L4.931 1.05 6 0l6 6-6 6-1.069-1.05 4.2-4.2z" />
+    </svg>
+  );
+}
+
 export function DownloadIcon(props: IconProps) {
   return (
     <svg {...base(props, 12, { fill: "currentColor" })}>
