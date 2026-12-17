@@ -106,14 +106,17 @@ Run as root unless noted. Replace `salimelhani.tn` throughout if the domain diff
    nginx -t && systemctl reload nginx
    ```
 
+   Install the Cloudflare address updater root-owned, outside `/var/www`
+   (root runs it from cron, so `deploy` must not be able to edit it), then run it:
+
    ```bash
-   bash deploy/update-cloudflare-ips.sh
+   install -o root -g root -m 755 deploy/update-cloudflare-ips.sh /usr/local/sbin/ && /usr/local/sbin/update-cloudflare-ips.sh
    ```
 
    Refresh the Cloudflare list weekly (`crontab -e` as root):
 
    ```
-   0 4 * * 1 /var/www/portfolio/update-cloudflare-ips.sh
+   0 4 * * 1 /usr/local/sbin/update-cloudflare-ips.sh
    ```
 
 7. **PM2 at boot, with log rotation** (as `deploy`, then the command it prints as root)
